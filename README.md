@@ -1,64 +1,43 @@
-# Learnato
-
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines Next.js, Express, and more.
-
 ## Features
 
-- **TypeScript** - For type safety and improved developer experience
-- **Next.js** - Full-stack React framework
-- **TailwindCSS** - Utility-first CSS for rapid UI development
-- **shadcn/ui** - Reusable UI components
-- **Express** - Fast, unopinionated web framework
-- **Bun** - Runtime environment
-- **Drizzle** - TypeScript-first ORM
-- **PostgreSQL** - Database engine
-- **Authentication** - Better-Auth
-- **Turborepo** - Optimized monorepo build system
+- **TypeScript** for end‑to‑end type safety
+- **React + Vite** frontend with **TailwindCSS** and **shadcn/ui**
+- **Express** API running on **Bun** runtime
+- **Better‑Auth** authentication
+- **Drizzle ORM** with **PostgreSQL**
+- **Turborepo** monorepo
 
-## Getting Started
+## Environment Variables
 
-First, install the dependencies:
+Create the following `.env` files before running locally or building Docker images.
 
-```bash
-bun install
-```
-## Database Setup
+> **Note:**  
+> These `.env` i add intently
 
-This project uses PostgreSQL with Drizzle ORM.
+- apps/server/.env
 
-1. Make sure you have a PostgreSQL database set up.
-2. Update your `apps/server/.env` file with your PostgreSQL connection details.
-
-3. Apply the schema to your database:
-```bash
-bun run db:push
+```env
+DATABASE_URL=postgresql://neondb_owner:npg_94AdBqcbvsau@ep-blue-union-a1rfqky6-pooler.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
+BETTER_AUTH_SECRET=nH5f2MCfub7c9ztLvxL3qkr9VA2xDovA
+BETTER_AUTH_URL=http://localhost:8080
+CORS_ORIGIN=http://localhost:3000
 ```
 
+- apps/web/.env
 
-Then, run the development server:
-
-```bash
-bun run dev
+```env
+NEXT_PUBLIC_SERVER_URL=http://localhost:3000
+VITE_SERVER_URL=http://localhost:8080
 ```
-
-Open [http://localhost:3001](http://localhost:3001) in your browser to see the web application.
-The API is running at [http://localhost:3000](http://localhost:3000).
-
-
-
-
-
-
 
 ## Project Structure
 
 ```
 Learnato/
 ├── apps/
-│   ├── web/         # Frontend application (Next.js)
+│   ├── web/         # Frontend application (Vite + React)
 │   └── server/      # Backend API (Express)
 ├── packages/
-│   ├── api/         # API layer / business logic
 │   ├── auth/        # Authentication configuration & logic
 │   └── db/          # Database schema & queries
 ```
@@ -72,3 +51,28 @@ Learnato/
 - `bun run check-types`: Check TypeScript types across all apps
 - `bun run db:push`: Push schema changes to database
 - `bun run db:studio`: Open database studio UI
+
+## Docker (Frontend + Backend)
+
+Build and run both services:
+
+```bash
+docker compose build
+docker compose up -d
+```
+
+Services:
+
+- Server API: `http://localhost:8080`
+- Web app: `http://localhost:3000`
+
+Notes:
+
+- Frontend is built with `VITE_SERVER_URL=http://server:8080` inside Docker so it calls the server service.
+- Provide environment variables for the API via `apps/server/.env` (see database config section above).
+
+Stop and clean up:
+
+```bash
+docker compose down
+```

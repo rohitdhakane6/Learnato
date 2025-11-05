@@ -1,0 +1,16 @@
+.git
+.gitignore
+node_modules
+**/node_modules
+**/.turbo
+.turbo
+**/dist
+**/.next
+**/.vite
+.DS_Store
+*.log
+bunfig.toml.tmp
+.next-cache
+.env
+**/.env
+
