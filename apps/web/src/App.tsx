@@ -1,35 +1,34 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Link, Route, Routes } from "react-router-dom";
+import Landing from "./components/pages/Landing";
+import PostList from "./components/PostList";
+import PostDetail from "./components/PostDetail";
+import AuthPage from "./components/pages/AuthPage";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="max-w-7xl mx-auto px-4">
+      {/* ✅ Navigation Bar */}
+      <div className="flex gap-4 p-4 border-b">
+        <Link className="text-blue-500" to="/">
+          Home
+        </Link>
+        <Link className="text-blue-500" to="/post">
+          Posts
+        </Link>
+        <Link className="text-blue-500" to="/profile">
+          Profile
+        </Link>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+
+      {/* ✅ Route Definitions */}
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/post" element={<PostList />} />
+        <Route path="/post/:id" element={<PostDetail />} />
+        <Route path="/profile" element={<AuthPage />} />
+      </Routes>
+    </div>
+  );
 }
 
-export default App
+export default App;
