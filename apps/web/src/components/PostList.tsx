@@ -90,8 +90,16 @@ export default function PostList() {
               <PaginationContent>
                 <PaginationItem>
                   <PaginationPrevious
-                    onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    disabled={page === 1 || isFetching}
+                    onClick={() => {
+                      if (page === 1 || isFetching) return;
+                      setPage((p) => Math.max(1, p - 1));
+                    }}
+                    aria-disabled={page === 1 || isFetching}
+                    className={
+                      page === 1 || isFetching
+                        ? "pointer-events-none opacity-50"
+                        : ""
+                    }
                   />
                 </PaginationItem>
 
@@ -99,10 +107,15 @@ export default function PostList() {
                   (pNum) => (
                     <PaginationItem key={pNum}>
                       <PaginationLink
-                        onClick={() => setPage(pNum)}
-                        disabled={isFetching} // Disable page links while fetching
+                        onClick={() => {
+                          if (isFetching) return;
+                          setPage(pNum);
+                        }}
+                        aria-disabled={isFetching}
                         className={`${
                           pNum === page ? "bg-blue-500 text-white" : ""
+                        } ${
+                          isFetching ? "pointer-events-none opacity-50" : ""
                         }`}
                       >
                         {pNum}
@@ -113,7 +126,16 @@ export default function PostList() {
 
                 <PaginationItem>
                   <PaginationNext
-                    onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                    onClick={() => {
+                      if (isFetching || page === totalPages) return;
+                      setPage((p) => Math.min(totalPages, p + 1));
+                    }}
+                    aria-disabled={isFetching || page === totalPages}
+                    className={
+                      isFetching || page === totalPages
+                        ? "pointer-events-none opacity-50"
+                        : ""
+                    }
                   />
                 </PaginationItem>
               </PaginationContent>
